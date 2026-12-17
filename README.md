@@ -4,7 +4,6 @@
 
 **Lightweight Python toolkit to verify if an X (Twitter) user follows a target account — without paid X API tiers or GraphQL transaction IDs.**
 
-[![CI](https://github.com/houaidjihoussem-cmyk/x-follow-verifier/actions/workflows/ci.yml/badge.svg)](https://github.com/houaidjihoussem-cmyk/x-follow-verifier/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
