@@ -57,7 +57,9 @@ def parse_x_handle(raw: str) -> str | None:
             return None
         val = parts[0]
     val = val.lstrip("@").strip()
-    return val if _HANDLE_RE.match(val) else None
+    if val.lower() in _RESERVED_PATHS or not _HANDLE_RE.match(val):
+        return None
+    return val
 
 
 def extract_x_profile_handle(url_or_handle: str) -> str | None:
@@ -237,9 +239,14 @@ class XFollowVerifier:
                 self._pair_cache[(f_low, t_low)] = (time.time(), True)
             return FollowCheckResult(True, "ok", clean_follower, clean_target)
 
-        if direct_status in ("not_following", "target_not_found"):
+        if direct_status in ("not_following", "target_not_found", "auth_expired"):
             if direct_status == "not_following":
                 with self._lock:
+                    if len(self._pair_cache) > 5000:
+                        self._pair_cache = {
+                            k: v for k, v in self._pair_cache.items()
+                            if (now - v[0]) <= self.cache_ttl
+                        }
                     self._pair_cache[(f_low, t_low)] = (time.time(), False)
             return FollowCheckResult(False, direct_status, clean_follower, clean_target)
 
@@ -255,12 +262,20 @@ class XFollowVerifier:
 
         handles, list_status = self._fetch_recent_followers(clean_target, count=200)
         if handles is None:
-            err_status = direct_status if direct_status in ("rate_limited", "auth_expired") else list_status
+            err_status = direct_status if direct_status == "rate_limited" else list_status
             return FollowCheckResult(False, err_status, clean_follower, clean_target)
 
+        now_after = time.time()
+        is_member = f_low in handles
         with self._lock:
-            self._followers_cache[t_low] = (time.time(), handles)
+            if len(self._followers_cache) > 500:
+                self._followers_cache = {
+                    k: v for k, v in self._followers_cache.items()
+                    if (now_after - v[0]) <= self.cache_ttl
+                }
+            self._followers_cache[t_low] = (now_after, handles)
+            self._pair_cache[(f_low, t_low)] = (now_after, is_member)
 
-        if f_low in handles:
+        if is_member:
             return FollowCheckResult(True, "ok", clean_follower, clean_target)
         return FollowCheckResult(False, "not_following", clean_follower, clean_target)

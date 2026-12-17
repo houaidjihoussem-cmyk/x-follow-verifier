@@ -18,6 +18,8 @@ class TestHandleParsing(unittest.TestCase):
         self.assertEqual(parse_x_handle("@AhmedTebib2596"), "AhmedTebib2596")
         self.assertEqual(parse_x_handle("https://x.com/Crypto_list10?s=20"), "Crypto_list10")
         self.assertEqual(parse_x_handle("twitter.com/Google"), "Google")
+        self.assertIsNone(parse_x_handle("https://x.com/explore"))
+        self.assertIsNone(parse_x_handle("https://x.com/i/bookmarks"))
         self.assertIsNone(parse_x_handle("invalid handle!"))
         self.assertIsNone(parse_x_handle("way_too_long_handle_12345"))
 

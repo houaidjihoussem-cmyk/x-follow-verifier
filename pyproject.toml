@@ -17,5 +17,8 @@ dependencies = [
   "python-dotenv>=1.0.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["x_follow_verifier*"]
+
 [project.scripts]
-x-follow-verify = "cli:main"
+x-follow-verify = "x_follow_verifier.cli:main"
