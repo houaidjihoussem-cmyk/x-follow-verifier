@@ -13,7 +13,7 @@
 
 ## Why This Exists
 
-Paid X API tiers make simple follow-verification expensive for indie developers, Telegram quest bots, and community gates. On the other hand, scanning recent followers lists fails whenever a target account has thousands of followers and the user followed earlier.
+Paid X API tiers make simple follow-verification expensive for indie developers, Telegram bots, and community gates. On the other hand, scanning recent followers lists fails whenever a target account has thousands of followers and the user followed earlier.
 
 `x-follow-verifier` solves both problems cleanly:
 
