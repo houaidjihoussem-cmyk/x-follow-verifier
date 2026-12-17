@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-follow-verifier"
+version = "1.0.0"
+description = "Lightweight Python toolkit to verify X (Twitter) follow relationships without paid API tiers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Ahmed Tebib", email = "tebibahmed31@gmail.com"},
+]
+dependencies = [
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+x-follow-verify = "cli:main"
